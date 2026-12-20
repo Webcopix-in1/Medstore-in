@@ -2339,3 +2339,84 @@ body:has(.cookie-card) .main-container {
     height: 18px;
   }
 }
+
+/* Profile control in the top-right (avatar + name + ⋮) */
+.profile-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 18px;
+  border: 2px solid #d5e3d5;
+  background: #fffdf8;
+  color: #144a39;
+  box-shadow: 0 5px 14px #1c3d2a12;
+}
+.profile-control:active {
+  transform: scale(0.98);
+}
+.profile-control .avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #e0eddf;
+  color: #2f6b4f;
+}
+.profile-control .avatar svg {
+  width: 24px;
+  height: 24px;
+}
+.profile-control > svg {
+  width: 26px;
+  height: 26px;
+}
+.profile-name {
+  font-size: 15px;
+  font-weight: 700;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.avatar-lg {
+  width: 58px !important;
+  height: 58px !important;
+  border-radius: 18px !important;
+  flex-shrink: 0;
+}
+.avatar-lg svg {
+  width: 28px;
+  height: 28px;
+}
+.menu-panel-head {
+  justify-content: flex-start;
+}
+.menu-panel-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.demo-app-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #466745;
+}
+@media (max-width: 720px) {
+  .profile-control {
+    min-height: 54px;
+    padding: 5px 10px 5px 5px;
+    gap: 8px;
+  }
+  .profile-control .avatar {
+    width: 42px;
+    height: 42px;
+  }
+  .profile-name {
+    max-width: 74px;
+    font-size: 14px;
+  }
+  .profile-control > svg {
+    width: 24px;
+    height: 24px;
+  }
+}

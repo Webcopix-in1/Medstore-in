@@ -18,10 +18,11 @@ Phir browser me kholiye:
 
 | App | URL |
 |---|---|
-| **Gateway** (teeno apps chunein) | `http://localhost:4000/` |
 | Customer app | `http://localhost:4000/customer` |
 | Shop owner app | `http://localhost:4000/shop` |
 | Super admin app | `http://localhost:4000/admin` |
+
+Teeno apps alag entry points hain. Koi app-switcher ya role switcher nahi hai — har app apne address par khulti hai aur apna demo login rakhti hai.
 
 Other commands:
 
@@ -51,11 +52,11 @@ Teeno apps ek hi local demo data (localStorage) use karte hain.
 ## Design principles (naya UI)
 
 - **Bade icons, bade buttons** — ek haath se phone chalane ke liye.
-- **⋮ Menu** — har app ke saare functions ek icon-grid menu me; har function ka apna page.
+- **Profile control (top-right)** — avatar + naam + ⋮ menu; menu me app ke saare functions icon-grid me aur Profile / Settings / Help / Log out.
 - **3 step max** — dawa request aur billing dono 3 steps me.
 - **Bag / cart** — billing me dawaiyan chunte jaayein, upar bag me count aur total dikhe, phir ek baar confirm.
 - **Simple Hinglish** — 10 saal ka bachcha bhi samajh sake.
-- **Teen alag apps, ek account** — gateway page se koi bhi app kholein; data aur demo account same rehta hai.
+- **Teen alag apps, ek repo** — har app ka apna address, navigation aur login; demo data browser me shared rehta hai.
 
 ---
 
@@ -109,7 +110,7 @@ Teeno apps ek hi local demo data (localStorage) use karte hain.
 
 ```text
 src/
-  App.tsx                 gateway, shell, kebab menu, login, help, privacy, profile
+  App.tsx                 shell, profile menu, login, help, privacy, profile
   styles.css              global design system + big-and-simple layer
 apps/
   customer/               customer routes + styles

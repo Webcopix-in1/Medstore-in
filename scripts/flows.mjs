@@ -191,17 +191,9 @@ await step('profile consent save', async () => {
 })
 
 
-await step('gateway offers three separate apps', async () => {
-  await page.goto(base + '/')
-  await page.getByRole('heading', { name: /Kaun sa app kholna hai/ }).waitFor()
-  for (const name of [/Customer/, /Shop owner/, /Super admin/]) {
-    await page.getByRole('link', { name }).first().waitFor()
-  }
-})
-
 await step('kebab menu shows all functions as icon tiles', async () => {
   await page.goto(base + '/customer/s/sharma')
-  await page.getByRole('button', { name: 'Open app menu' }).click()
+  await page.getByRole('button', { name: 'Open profile menu' }).click()
   await page.getByRole('navigation', { name: /Customer navigation/ }).waitFor()
   for (const label of ['Shop', 'Find', 'Request', 'My requests', 'Reviews', 'Timings']) {
     await page.getByRole('link', { name: new RegExp(label) }).first().waitFor()
@@ -210,15 +202,19 @@ await step('kebab menu shows all functions as icon tiles', async () => {
 })
 
 await step('billing bag shows count and stepper', async () => {
+  await page.goto(base + '/shop/login')
+  await page.getByRole('button', { name: 'Fill demo details' }).click()
+  await page.getByRole('button', { name: /Enter demo workspace/ }).click()
+  await page.getByRole('link', { name: /New bill/ }).waitFor()
   await page.goto(base + '/shop/bill/new')
   await page.getByRole('button', { name: 'Add one Dolo 650' }).first().click()
-  await page.getByText(/Your bag/).waitFor()
+  await page.getByRole('button', { name: /Aage badhein/ }).waitFor()
   await page.getByText(/1 dawai/).waitFor()
 })
 
 await step('shop routes are all reachable from kebab menu', async () => {
   await page.goto(base + '/shop')
-  await page.getByRole('button', { name: 'Open app menu' }).click()
+  await page.getByRole('button', { name: 'Open profile menu' }).click()
   for (const label of ['Home', 'New bill', 'Requests', 'Stock', 'Expiry', 'Bill book', 'Udhaar', 'Reports', 'Shop QR', 'Settings']) {
     await page.getByRole('link', { name: new RegExp(label) }).first().waitFor()
   }

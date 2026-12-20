@@ -20,7 +20,6 @@ import {
   ArrowRight,
   Building2,
   Check,
-  ChevronDown,
   Clock3,
   Download,
   FileBarChart,
@@ -106,21 +105,6 @@ const menus: Record<Role, MenuItem[]> = {
     { path: "logs", title: "Audit trail", hint: "Activity", icon: <SlidersHorizontal /> },
   ],
 };
-const accountLinks: Record<Role, [string, string][]> = {
-  customer: [
-    ["profile", "Profile & choices"],
-    ["privacy", "My data & policies"],
-    ["help", "Help & guide"],
-  ],
-  shop: [
-    ["profile", "Profile & choices"],
-    ["help", "Help & guide"],
-  ],
-  admin: [
-    ["profile", "Profile & choices"],
-    ["help", "Help & guide"],
-  ],
-};
 function read(key: string) {
   try {
     return localStorage.getItem(key);
@@ -146,59 +130,6 @@ function Logo() {
         </span>
       </span>
     </span>
-  );
-}
-function Gateway() {
-  const apps: { role: Role; path: string; icon: ReactNode; blurb: string }[] = [
-    {
-      role: "customer",
-      path: "/customer",
-      icon: <Pill />,
-      blurb: "Dawa maangein, shop ka reply dekhein.",
-    },
-    {
-      role: "shop",
-      path: "/shop",
-      icon: <Receipt />,
-      blurb: "Bill banayein, stock aur requests sambhalein.",
-    },
-    {
-      role: "admin",
-      path: "/admin",
-      icon: <ShieldCheck />,
-      blurb: "Shops, support aur city controls dekhein.",
-    },
-  ];
-  return (
-    <main className="gateway">
-      <div className="gateway-inner">
-        <Logo />
-        <div className="gateway-head">
-          <span className="eyebrow">ONE DEMO ACCOUNT · THREE APPS</span>
-          <h1>Kaun sa app kholna hai?</h1>
-          <p>
-            Teeno alag apps hain, par demo data aur account ek hi hai. Koi bhi
-            card chunein.
-          </p>
-        </div>
-        <div className="gateway-grid">
-          {apps.map((app) => (
-            <Link className="gateway-card" to={app.path} key={app.role}>
-              <span className="gateway-icon">{app.icon}</span>
-              <b>{names[app.role]}</b>
-              <p>{app.blurb}</p>
-              <span className="gateway-open">
-                Kholo <ArrowRight size={20} />
-              </span>
-            </Link>
-          ))}
-        </div>
-        <p className="gateway-note">
-          Frontend demo only · Sample data saved in this browser · No real
-          payments or medical advice.
-        </p>
-      </div>
-    </main>
   );
 }
 function Splash({ role }: { role: Role }) {
@@ -913,6 +844,12 @@ function Shell({ role }: { role: Role }) {
   }, [large]);
   const login = location.pathname === `/${role}/login`;
   const gated = role !== "customer" && !authenticated;
+  const profileName =
+    role === "customer"
+      ? data.profile.name.split(" ")[0]
+      : role === "shop"
+        ? data.shops[0].owner.split(" ")[0]
+        : "Admin";
   return (
     <>
       <Splash role={role} />
@@ -925,101 +862,121 @@ function Shell({ role }: { role: Role }) {
             <Logo />
           </Link>
           <div className="topbar-right">
-            <span className="workspace-label">{names[role]} workspace</span>
             <div ref={menuRef} className="menu-wrap">
               <button
-                className="kebab-button"
-                aria-label="Open app menu"
+                className="profile-control"
+                aria-label="Open profile menu"
                 aria-expanded={menu}
                 aria-controls="main-menu"
                 onClick={() => setMenu(!menu)}
               >
-                {menu ? <X /> : <MoreVertical />}
-                <span className="kebab-label">Menu</span>
+                <span className="avatar">
+                  {role === "shop" ? (
+                    <img src="/images/doctor-avatar.webp" alt="" />
+                  ) : (
+                    <User />
+                  )}
+                </span>
+                <span className="profile-name">{profileName}</span>
+                <MoreVertical />
               </button>
               {menu &&
                 createPortal(
                   <>
                     <div className="menu-scrim" onClick={() => setMenu(false)} />
                     <nav
-                    id="main-menu"
-                    className="menu-panel"
-                    aria-label={`${names[role]} navigation`}
-                    onKeyDown={(e) => {
-                      if (e.key === "Escape") setMenu(false);
-                    }}
-                  >
-                    <div className="menu-panel-head">
-                      <div>
-                        <b>{names[role]}</b>
-                        <small>Demo workspace · All tasks</small>
-                      </div>
-                      <button
-                        type="button"
-                        className="icon-button"
-                        aria-label="Close menu"
-                        onClick={() => setMenu(false)}
-                      >
-                        <X />
-                      </button>
-                    </div>
-                    <div className="menu-grid">
-                      {menus[role].map((item) => (
-                        <Link
-                          className={
-                            location.pathname ===
-                            `/${role}${item.path ? "/" + item.path : ""}`
-                              ? "menu-tile active"
-                              : "menu-tile"
-                          }
-                          key={item.path || "home"}
-                          to={`/${role}/${item.path}`}
+                      id="main-menu"
+                      className="menu-panel"
+                      aria-label={`${names[role]} navigation`}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") setMenu(false);
+                      }}
+                    >
+                      <div className="menu-panel-head">
+                        <span className="avatar avatar-lg">
+                          {role === "shop" ? (
+                            <img src="/images/doctor-avatar.webp" alt="" />
+                          ) : (
+                            <User />
+                          )}
+                        </span>
+                        <div>
+                          <b>{profileName}</b>
+                          <small>{names[role]} · Demo workspace</small>
+                        </div>
+                        <button
+                          type="button"
+                          className="icon-button"
+                          aria-label="Close menu"
+                          onClick={() => setMenu(false)}
                         >
-                          <span className="menu-tile-icon">{item.icon}</span>
-                          <b>{item.title}</b>
-                          <small>{item.hint}</small>
+                          <X />
+                        </button>
+                      </div>
+                      <div className="menu-grid">
+                        {menus[role].map((item) => (
+                          <Link
+                            className={
+                              location.pathname ===
+                              `/${role}${item.path ? "/" + item.path : ""}`
+                                ? "menu-tile active"
+                                : "menu-tile"
+                            }
+                            key={item.path || "home"}
+                            to={`/${role}/${item.path}`}
+                          >
+                            <span className="menu-tile-icon">{item.icon}</span>
+                            <b>{item.title}</b>
+                            <small>{item.hint}</small>
+                          </Link>
+                        ))}
+                      </div>
+                      <div className="menu-divider" />
+                      <div className="menu-list">
+                        <Link to={`/${role}/profile`}>Profile</Link>
+                        <Link
+                          to={
+                            role === "shop"
+                              ? `/${role}/settings`
+                              : `/${role}/profile`
+                          }
+                        >
+                          Settings
                         </Link>
-                      ))}
-                    </div>
-                    <div className="menu-divider" />
-                    <div className="menu-list">
-                      {accountLinks[role].map(([path, title]) => (
-                        <Link key={path} to={`/${role}/${path}`}>
-                          {title}
-                        </Link>
-                      ))}
-                      <button
-                        onClick={() => {
-                          setCookies(true);
-                          setMenu(false);
-                        }}
-                      >
-                        Cookie preferences
-                      </button>
-                      <button onClick={() => setLarge(!large)}>
-                        {large ? "Standard text size" : "Larger text size"}
-                      </button>
-                      <button
-                        onClick={() => {
-                          setReset(true);
-                          setMenu(false);
-                        }}
-                      >
-                        <RotateCcw size={16} /> Reset sample data
-                      </button>
-                      {authenticated ? (
+                        <Link to={`/${role}/help`}>Help & guide</Link>
+                        <Link to={`/${role}/privacy`}>Privacy & data</Link>
                         <button
                           onClick={() => {
-                            write(`ddh-session-${role}`, "");
-                            setAuthenticated(false);
-                            navigate(`/${role}/login`);
+                            setCookies(true);
+                            setMenu(false);
                           }}
                         >
-                          <LogOut size={16} /> Sign out
+                          Cookie preferences
                         </button>
-                      ) : (
-                        <Link to={`/${role}/login`}>Demo login</Link>
-                      )}
+                        <button onClick={() => setLarge(!large)}>
+                          {large ? "Standard text size" : "Larger text size"}
+                        </button>
+                        <button
+                          onClick={() => {
+                            setReset(true);
+                            setMenu(false);
+                          }}
+                        >
+                          <RotateCcw size={16} /> Reset sample data
+                        </button>
+                        {authenticated ? (
+                          <button
+                            onClick={() => {
+                              write(`ddh-session-${role}`, "");
+                              setAuthenticated(false);
+                              navigate(`/${role}/login`);
+                            }}
+                          >
+                            <LogOut size={16} /> Log out
+                          </button>
+                        ) : (
+                          <Link to={`/${role}/login`}>Demo login</Link>
+                        )}
                       </div>
                     </nav>
                   </>,
@@ -1038,19 +995,7 @@ function Shell({ role }: { role: Role }) {
               · Sample data, saved only in this browser
             </span>
           </span>
-          <label className="app-switch">
-            <span>Explore</span>
-            <select
-              aria-label="Switch demo application"
-              value={role}
-              onChange={(e) => navigate(`/${e.target.value}`)}
-            >
-              <option value="customer">Customer app</option>
-              <option value="shop">Shop owner app</option>
-              <option value="admin">Super admin app</option>
-            </select>
-            <ChevronDown size={13} />
-          </label>
+          <span className="demo-app-label">{names[role]} app</span>
         </div>
       </div>
       <main id="main" className="main-container">
@@ -1210,8 +1155,7 @@ export default function App() {
         />
         <Route path="/shop/*" element={<Shell key="shop" role="shop" />} />
         <Route path="/admin/*" element={<Shell key="admin" role="admin" />} />
-        <Route path="/" element={<Gateway />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/customer" replace />} />
       </Routes>
     </ErrorBoundary>
   );
