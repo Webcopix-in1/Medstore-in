@@ -8,6 +8,8 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
+import { appPath } from "../../packages/shared/appconfig";
+import { asset } from "../../packages/shared/asset";
 import {
   ArrowRight,
   Check,
@@ -109,7 +111,7 @@ function useShop() {
   return shop;
 }
 function shopUrl(path: string, id: string) {
-  return `/customer/${path}?shop=${encodeURIComponent(id)}`;
+  return `${appPath("customer", path)}?shop=${encodeURIComponent(id)}`;
 }
 function MissingShop() {
   return (
@@ -118,7 +120,7 @@ function MissingShop() {
         title="Shop not found"
         description="This portfolio may have moved. Open the sample shop to continue."
       />
-      <Link className="btn" to="/customer/s/sharma">
+      <Link className="btn" to={appPath("customer", "s/sharma")}>
         Visit Sharma Medical Store
       </Link>
     </>
@@ -162,13 +164,13 @@ function Portfolio() {
           Requests in {shop.city} are paused by city control, independently of
           shop opening hours. You can browse and track existing requests; please
           try sending a new request after the city is back online.{" "}
-          <Link to="/customer/help">Get help</Link>.
+          <Link to={appPath("customer", "help")}>Get help</Link>.
         </Notice>
       )}
       <section className="pharmacy-card">
         <figure className="pharmacy-cover">
           <img
-            src="/images/pharmacy.webp"
+            src={asset("images/pharmacy.webp")}
             alt="Representative pharmacy interior with medicine shelves"
             loading="eager"
           />
@@ -196,7 +198,7 @@ function Portfolio() {
             </div>
             <img
               className="pharmacy-owner"
-              src="/images/doctor-avatar.webp"
+              src={asset("images/doctor-avatar.webp")}
               alt="Representative shop owner portrait"
             />
           </div>
@@ -293,7 +295,7 @@ function Portfolio() {
             by the owner, not this catalogue.
           </p>
         </div>
-        <Link to="/customer/help">
+        <Link to={appPath("customer", "help")}>
           Need a hand? <ArrowRight size={16} />
         </Link>
       </section>
@@ -324,7 +326,7 @@ function MedicineSearch() {
   );
   return (
     <div className="stack">
-      <Back to={`/customer/s/${shop.id}`}>Shop portfolio</Back>
+      <Back to={appPath("customer", `s/${shop.id}`)}>Shop portfolio</Back>
       <PageTitle
         eyebrow={shop.name}
         title="Find it before you visit."
@@ -656,7 +658,7 @@ function RequestForm() {
           <Link className="btn" to={shopUrl(`requests/${success}`, shop.id)}>
             Track my request <ArrowRight size={18} />
           </Link>
-          <Link className="btn secondary" to={`/customer/s/${shop.id}`}>
+          <Link className="btn secondary" to={appPath("customer", `s/${shop.id}`)}>
             Back to shop
           </Link>
         </div>
@@ -669,7 +671,7 @@ function RequestForm() {
   return (
     <div className="customer-form-layout">
       <div className="stack">
-        <Back to={`/customer/s/${shop.id}`}>Shop portfolio</Back>
+        <Back to={appPath("customer", `s/${shop.id}`)}>Shop portfolio</Back>
         <PageTitle
           eyebrow={shop.name}
           title="A little ask. A simpler visit."
@@ -780,7 +782,7 @@ function RequestForm() {
                   {minor
                     ? "I am the parent or guardian and consent to this request and sharing the customer name, medicine and my contact number with this shop."
                     : "I consent to sharing my name, medicine request and contact number with this shop to respond to this request."}{" "}
-                  <Link to="/customer/privacy">Read privacy information</Link>
+                  <Link to={appPath("customer", "privacy")}>Read privacy information</Link>
                 </span>
               </label>
               {error("consent")}
@@ -866,7 +868,7 @@ function RequestForm() {
             <Notice tone="amber">
               Requests in {shop.city} are paused by city control. You can keep
               preparing your request, but it cannot be sent until the city is
-              back online. <Link to="/customer/help">Get help</Link>.
+              back online. <Link to={appPath("customer", "help")}>Get help</Link>.
             </Notice>
           ) : (
             !shop.open && (
@@ -921,11 +923,11 @@ function RequestForm() {
           <Check size={17} /> Collect at your local shop
         </div>
         <img
-          src="/images/pharmacy.webp"
+          src={asset("images/pharmacy.webp")}
           alt="Representative pharmacy interior"
         />
         <small>Representative photo</small>
-        <Link to="/customer/help">
+        <Link to={appPath("customer", "help")}>
           Questions? We're here to help <ArrowRight size={15} />
         </Link>
       </aside>
@@ -986,7 +988,7 @@ function RequestList() {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   return (
     <div className="stack">
-      <Back to={`/customer/s/${shop.id}`}>Shop portfolio</Back>
+      <Back to={appPath("customer", `s/${shop.id}`)}>Shop portfolio</Back>
       <PageTitle
         eyebrow="YOUR REQUEST NOTEBOOK"
         title="A little clarity, right here."
@@ -1005,7 +1007,7 @@ function RequestList() {
       <div className="section-heading">
         <p className="muted">
           Profile phone: {data.profile.phone || "Not set"} ·{" "}
-          <Link to="/customer/profile">Manage profile</Link>
+          <Link to={appPath("customer", "profile")}>Manage profile</Link>
         </p>
         <label className="field">
           Show
@@ -1076,12 +1078,12 @@ function RequestDetail() {
   if (!request)
     return (
       <div className="stack">
-        <Back to="/customer/requests">My requests</Back>
+        <Back to={appPath("customer", "requests")}>My requests</Back>
         <Empty title="Request not found for this profile">
           Check your profile phone or open a request you submitted in this
           browser.
         </Empty>
-        <Link className="btn secondary" to="/customer/profile">
+        <Link className="btn secondary" to={appPath("customer", "profile")}>
           Check profile
         </Link>
       </div>
@@ -1251,7 +1253,7 @@ function ReviewReport({
         <Notice>
           Local report {ticketId} created for moderation in this demo workspace.
           No external support service was contacted.{" "}
-          <Link to="/customer/help">Open help</Link>.
+          <Link to={appPath("customer", "help")}>Open help</Link>.
         </Notice>
       )}
       {error && (
@@ -1322,7 +1324,7 @@ function Reviews() {
   };
   return (
     <div className="stack">
-      <Back to={`/customer/s/${shop.id}`}>Shop portfolio</Back>
+      <Back to={appPath("customer", `s/${shop.id}`)}>Shop portfolio</Back>
       <PageTitle
         eyebrow="SMALL WORDS. HELPFUL EXPERIENCES."
         title="Care, in your words."
@@ -1430,7 +1432,7 @@ function Timings() {
   if (!shop) return <MissingShop />;
   return (
     <div className="stack">
-      <Back to={`/customer/s/${shop.id}`}>Shop portfolio</Back>
+      <Back to={appPath("customer", `s/${shop.id}`)}>Shop portfolio</Back>
       <PageTitle
         eyebrow={shop.name}
         title="A good time to stop by."
@@ -1489,7 +1491,7 @@ function Timings() {
             This is a fictional demo shop. Photos and location details are
             illustrative; do not travel based on this demo.
           </Notice>
-          <Link className="btn secondary" to="/customer/help">
+          <Link className="btn secondary" to={appPath("customer", "help")}>
             Get help <ArrowRight size={17} />
           </Link>
         </section>
@@ -1516,7 +1518,7 @@ export default function CustomerApp() {
           element={
             <>
               <PageTitle title="Let's get you back to your shop." />
-              <Link className="btn" to="/customer">
+              <Link className="btn" to={appPath("customer")}>
                 Open shop portfolio
               </Link>
             </>

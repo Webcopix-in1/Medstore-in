@@ -8,6 +8,7 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
+import { appPath } from "../../packages/shared/appconfig";
 import {
   ArrowRight,
   Package,
@@ -85,7 +86,7 @@ function Heading({
 }) {
   return (
     <>
-      <Back to="/shop">My shop</Back>
+      <Back to={appPath("shop")}>My shop</Back>
       <PageTitle
         eyebrow="SHOP WORKSPACE"
         title={title}
@@ -791,7 +792,7 @@ function NewBill() {
           });
         log(data, `Saved bill ${billId} / ${money(total)}`, "Shop");
       });
-      navigate(`/shop/bills?receipt=${encodeURIComponent(billId)}`);
+      navigate(`${appPath("shop", "bills")}?receipt=${encodeURIComponent(billId)}`);
     } catch (e) {
       setError(errText(e));
       locked.current = false;
@@ -1204,7 +1205,7 @@ function Bills() {
         title="Your bill book"
         description="Every sale has a story. Keep its record intact."
         action={
-          <Link className="btn" to="/shop/bill/new">
+          <Link className="btn" to={appPath("shop", "bill/new")}>
             <Plus size={18} /> New bill
           </Link>
         }

@@ -13,3 +13,5 @@ firebase-debug.log
 .firebase/
 .ideavo-attachments/
 artifacts/
+
+dist-pages/

@@ -2,11 +2,7 @@ import { chromium } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 
 await mkdir("artifacts", { recursive: true });
-const browser = await chromium.launch({
-  executablePath: "/usr/bin/google-chrome",
-  headless: true,
-  args: ["--no-sandbox"],
-});
+const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));

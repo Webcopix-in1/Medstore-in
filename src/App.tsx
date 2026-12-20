@@ -61,6 +61,8 @@ import {
   type Role,
 } from "../packages/shared/store";
 import { Badge, Modal, Notice, PageTitle } from "../packages/shared/ui";
+import { appPath, singleRole } from "../packages/shared/appconfig";
+import { asset } from "../packages/shared/asset";
 
 const names: Record<Role, string> = {
   customer: "Customer",
@@ -122,7 +124,7 @@ function write(key: string, value: string) {
 function Logo() {
   return (
     <span className="brand">
-      <img src="/brand.svg" width="43" height="43" alt="" />
+      <img src={asset("brand.svg")} width="43" height="43" alt="" />
       <span>
         Dawai Dukan
         <span>
@@ -171,6 +173,7 @@ function Splash({ role }: { role: Role }) {
 }
 function Login({ role, onLogin }: { role: Role; onLogin: () => void }) {
   const navigate = useNavigate(),
+    location = useLocation(),
     [username, setUsername] = useState(""),
     [password, setPassword] = useState(""),
     [error, setError] = useState("");
@@ -188,7 +191,9 @@ function Login({ role, onLogin }: { role: Role; onLogin: () => void }) {
     }
     write(`ddh-session-${role}`, "demo");
     onLogin();
-    navigate(`/${role}`);
+    const loginPath = appPath(role, "login");
+    const here = location.pathname.replace(loginPath, "").replace(/\/$/, "");
+    navigate(here && here !== "/login" ? here : appPath(role), { replace: true });
   }
   return (
     <section className="login-layout">
@@ -218,7 +223,7 @@ function Login({ role, onLogin }: { role: Role; onLogin: () => void }) {
           them.
         </p>
         <img
-          src="/images/pharmacy.webp"
+          src={asset("images/pharmacy.webp")}
           alt="Representative pharmacy interior"
         />
         <span>Representative image · Sample shops only</span>
@@ -274,7 +279,7 @@ function Login({ role, onLogin }: { role: Role; onLogin: () => void }) {
           </button>
         </div>
         {role === "customer" && (
-          <Link className="back-link" to="/customer">
+          <Link className="back-link" to={appPath("customer")}>
             Continue without login <ArrowRight size={16} />
           </Link>
         )}
@@ -688,7 +693,7 @@ function Privacy({ role }: { role: Role }) {
             WhatsApp and marketing choices start unchecked. Voice input is a
             simulated transcript and always asks for your confirmation.
           </p>
-          <Link className="btn secondary" to={`/${role}/profile`}>
+          <Link className="btn secondary" to={appPath(role, "profile")}>
             Manage my choices <ArrowRight size={17} />
           </Link>
           <div className="notice">
@@ -813,7 +818,7 @@ function Profile({ role }: { role: Role }) {
         <button className="btn">Save profile</button>
         {message && <Notice>{message}</Notice>}
       </form>
-      <Link className="btn secondary" to={`/${role}/privacy`}>
+      <Link className="btn secondary" to={appPath(role, "privacy")}>
         My data & privacy rights <ArrowRight size={17} />
       </Link>
     </div>
@@ -842,7 +847,7 @@ function Shell({ role }: { role: Role }) {
     document.documentElement.style.fontSize = large ? "18px" : "16px";
     write("ddh-large-text", large ? "1" : "0");
   }, [large]);
-  const login = location.pathname === `/${role}/login`;
+  const login = location.pathname === appPath(role, "login");
   const gated = role !== "customer" && !authenticated;
   const profileName =
     role === "customer"
@@ -858,7 +863,7 @@ function Shell({ role }: { role: Role }) {
       </a>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to={`/${role}`} aria-label="Dawai Dukan Helper home">
+          <Link to={appPath(role)} aria-label="Dawai Dukan Helper home">
             <Logo />
           </Link>
           <div className="topbar-right">
@@ -872,7 +877,7 @@ function Shell({ role }: { role: Role }) {
               >
                 <span className="avatar">
                   {role === "shop" ? (
-                    <img src="/images/doctor-avatar.webp" alt="" />
+                    <img src={asset("images/doctor-avatar.webp")} alt="" />
                   ) : (
                     <User />
                   )}
@@ -895,7 +900,7 @@ function Shell({ role }: { role: Role }) {
                       <div className="menu-panel-head">
                         <span className="avatar avatar-lg">
                           {role === "shop" ? (
-                            <img src="/images/doctor-avatar.webp" alt="" />
+                            <img src={asset("images/doctor-avatar.webp")} alt="" />
                           ) : (
                             <User />
                           )}
@@ -918,12 +923,12 @@ function Shell({ role }: { role: Role }) {
                           <Link
                             className={
                               location.pathname ===
-                              `/${role}${item.path ? "/" + item.path : ""}`
+                              appPath(role, item.path)
                                 ? "menu-tile active"
                                 : "menu-tile"
                             }
                             key={item.path || "home"}
-                            to={`/${role}/${item.path}`}
+                            to={appPath(role, item.path)}
                           >
                             <span className="menu-tile-icon">{item.icon}</span>
                             <b>{item.title}</b>
@@ -933,18 +938,18 @@ function Shell({ role }: { role: Role }) {
                       </div>
                       <div className="menu-divider" />
                       <div className="menu-list">
-                        <Link to={`/${role}/profile`}>Profile</Link>
+                        <Link to={appPath(role, "profile")}>Profile</Link>
                         <Link
                           to={
                             role === "shop"
-                              ? `/${role}/settings`
-                              : `/${role}/profile`
+                              ? appPath(role, "settings")
+                              : appPath(role, "profile")
                           }
                         >
                           Settings
                         </Link>
-                        <Link to={`/${role}/help`}>Help & guide</Link>
-                        <Link to={`/${role}/privacy`}>Privacy & data</Link>
+                        <Link to={appPath(role, "help")}>Help & guide</Link>
+                        <Link to={appPath(role, "privacy")}>Privacy & data</Link>
                         <button
                           onClick={() => {
                             setCookies(true);
@@ -969,13 +974,13 @@ function Shell({ role }: { role: Role }) {
                             onClick={() => {
                               write(`ddh-session-${role}`, "");
                               setAuthenticated(false);
-                              navigate(`/${role}/login`);
+                              navigate(appPath(role, "login"));
                             }}
                           >
                             <LogOut size={16} /> Log out
                           </button>
                         ) : (
-                          <Link to={`/${role}/login`}>Demo login</Link>
+                          <Link to={appPath(role, "login")}>Demo login</Link>
                         )}
                       </div>
                     </nav>
@@ -1031,8 +1036,8 @@ function Shell({ role }: { role: Role }) {
           <Logo />
           <span>Thoughtfully local. Simply helpful.</span>
           <div>
-            <Link to={`/${role}/privacy`}>Privacy & terms</Link>
-            <Link to={`/${role}/help`}>Help & grievance</Link>
+            <Link to={appPath(role, "privacy")}>Privacy & terms</Link>
+            <Link to={appPath(role, "help")}>Help & grievance</Link>
           </div>
         </div>
         <p>
@@ -1096,7 +1101,7 @@ function Shell({ role }: { role: Role }) {
               onClick={() => {
                 resetDemo();
                 setReset(false);
-                navigate(`/${role}`);
+                navigate(appPath(role));
               }}
             >
               Reset sample data
@@ -1121,7 +1126,7 @@ class ErrorBoundary extends Component<
   render() {
     return this.state.failed ? (
       <div className="error-screen">
-        <img src="/brand.svg" width="60" alt="Dawai Dukan Helper" />
+        <img src={asset("brand.svg")} width="60" alt="Dawai Dukan Helper" />
         <h1>Let's get you back on track.</h1>
         <p>
           The demo couldn't open this screen. Try reloading, or reset the demo
@@ -1134,7 +1139,7 @@ class ErrorBoundary extends Component<
           className="btn secondary"
           onClick={() => {
             resetDemo();
-            window.location.assign("/customer");
+            window.location.assign(appPath("customer"));
           }}
         >
           Reset demo & open customer app
@@ -1146,6 +1151,15 @@ class ErrorBoundary extends Component<
   }
 }
 export default function App() {
+  if (singleRole) {
+    return (
+      <ErrorBoundary>
+        <Routes>
+          <Route path="/*" element={<Shell key={singleRole} role={singleRole} />} />
+        </Routes>
+      </ErrorBoundary>
+    );
+  }
   return (
     <ErrorBoundary>
       <Routes>

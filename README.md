@@ -7,6 +7,22 @@ Sab kuch browser me chalta hai. Koi backend, payment, WhatsApp ya medical advice
 
 ---
 
+## Live demo links
+
+Teeno apps alag public sites par live hain (GitHub Pages, HTTPS):
+
+| App | Live link |
+|---|---|
+| Customer app | https://webcopix-in1.github.io/dawai-dukan-customer/ |
+| Shop owner app | https://webcopix-in1.github.io/dawai-dukan-shop/ |
+| Super admin app | https://webcopix-in1.github.io/dawai-dukan-admin/ |
+
+- Ye links **sample data** par chalte hain; sab kuch aapke browser me hi rehta hai.
+- Login ke baad aap direct page link (jaise `/bills` ya `/shops`) bhi khol sakte hain.
+- Deploy dobara karne ke liye: `node scripts/deploy-live.mjs customer` (isi tarah `shop` aur `admin`).
+
+---
+
 ## Kaise chalayein
 
 ```bash
