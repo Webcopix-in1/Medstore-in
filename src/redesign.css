@@ -393,3 +393,33 @@
 .action-tile:nth-child(6) { animation-delay: 0.2s; }
 .action-tile:nth-child(7) { animation-delay: 0.24s; }
 .action-tile:nth-child(8) { animation-delay: 0.28s; }
+
+/* Compact consent banner so it never hides the main action */
+@media (max-width: 720px) {
+  .cookie-card {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: 96px;
+    padding: 12px 14px;
+    gap: 10px;
+    border-radius: 18px;
+    flex-wrap: wrap;
+  }
+  .cookie-card p {
+    display: none;
+  }
+  .cookie-card strong {
+    font-size: 12px;
+  }
+  .cookie-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+  .cookie-actions .btn {
+    min-height: 40px;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
