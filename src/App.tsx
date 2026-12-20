@@ -107,6 +107,31 @@ const menus: Record<Role, MenuItem[]> = {
     { path: "logs", title: "Audit trail", hint: "Activity", icon: <SlidersHorizontal /> },
   ],
 };
+const bottomNav: Record<Role, MenuItem[]> = {
+  customer: [
+    { path: "", title: "Home", hint: "", icon: <Home /> },
+    { path: "search", title: "Find", hint: "", icon: <Search /> },
+    { path: "request", title: "Request", hint: "", icon: <Pill /> },
+    { path: "requests", title: "Requests", hint: "", icon: <Inbox /> },
+  ],
+  shop: [
+    { path: "", title: "Home", hint: "", icon: <Home /> },
+    { path: "bill/new", title: "Bill", hint: "", icon: <Receipt /> },
+    { path: "stock", title: "Stock", hint: "", icon: <Package /> },
+    { path: "udhaar", title: "Udhaar", hint: "", icon: <Wallet /> },
+  ],
+  admin: [
+    { path: "", title: "Home", hint: "", icon: <Home /> },
+    { path: "shops", title: "Shops", hint: "", icon: <Building2 /> },
+    { path: "tickets", title: "Support", hint: "", icon: <LifeBuoy /> },
+    { path: "reports", title: "Reports", hint: "", icon: <FileBarChart /> },
+  ],
+};
+function roleIcon(role: Role) {
+  if (role === "customer") return <Pill />;
+  if (role === "shop") return <Package />;
+  return <ShieldCheck />;
+}
 function read(key: string) {
   try {
     return localStorage.getItem(key);
@@ -861,30 +886,38 @@ function Shell({ role }: { role: Role }) {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <Link to={appPath(role)} aria-label="Dawai Dukan Helper home">
-            <Logo />
+      <header className="app-header">
+        <span className="app-header-blob" aria-hidden="true" />
+        <div className="app-header-inner">
+          <Link
+            className="app-header-brand"
+            to={appPath(role)}
+            aria-label="Dawai Dukan Helper home"
+          >
+            <span className="app-header-icon">{roleIcon(role)}</span>
+            <span className="app-header-text">
+              <small>Dawai Dukan</small>
+              <b>{names[role]}</b>
+            </span>
           </Link>
-          <div className="topbar-right">
-            <div ref={menuRef} className="menu-wrap">
-              <button
-                className="profile-control"
-                aria-label="Open profile menu"
-                aria-expanded={menu}
-                aria-controls="main-menu"
-                onClick={() => setMenu(!menu)}
-              >
-                <span className="avatar">
-                  {role === "shop" ? (
-                    <img src={asset("images/doctor-avatar.webp")} alt="" />
-                  ) : (
-                    <User />
-                  )}
-                </span>
-                <span className="profile-name">{profileName}</span>
-                <MoreVertical />
-              </button>
+          <div ref={menuRef} className="menu-wrap">
+            <button
+              className="app-header-menu"
+              aria-label="Open profile menu"
+              aria-expanded={menu}
+              aria-controls="main-menu"
+              onClick={() => setMenu(!menu)}
+            >
+              <span className="avatar">
+                {role === "shop" ? (
+                  <img src={asset("images/doctor-avatar.webp")} alt="" />
+                ) : (
+                  <User />
+                )}
+              </span>
+              <span className="profile-name">{profileName}</span>
+              <MoreVertical />
+            </button>
               {menu &&
                 createPortal(
                   <>
@@ -987,23 +1020,14 @@ function Shell({ role }: { role: Role }) {
                   </>,
                   document.body,
                 )}
-            </div>
           </div>
         </div>
       </header>
-      <div className="demo-strip">
-        <div>
-          <span>
-            <span className="demo-dot" />
-            Demo mode{" "}
-            <span className="demo-description">
-              · Sample data, saved only in this browser
-            </span>
-          </span>
-          <span className="demo-app-label">{names[role]} app</span>
-        </div>
-      </div>
       <main id="main" className="main-container">
+        <div className="demo-inline">
+          <span className="demo-dot" />
+          Demo mode · Sample data, saved only in this browser
+        </div>
         {getStorageError() && <Notice tone="error">{getStorageError()}</Notice>}
         {login || gated ? (
           <Login role={role} onLogin={() => setAuthenticated(true)} />
@@ -1031,6 +1055,24 @@ function Shell({ role }: { role: Role }) {
           </Routes>
         )}
       </main>
+      <nav className="bottom-nav" aria-label={`${names[role]} quick navigation`}>
+        {bottomNav[role].map((item) => {
+          const to = appPath(role, item.path);
+          const active = item.path
+            ? location.pathname === to || location.pathname.startsWith(`${to}/`)
+            : location.pathname === to;
+          return (
+            <Link
+              key={item.path || "home"}
+              to={to}
+              className={active ? "bottom-nav-item active" : "bottom-nav-item"}
+            >
+              <span className="bottom-nav-icon">{item.icon}</span>
+              <small>{item.title}</small>
+            </Link>
+          );
+        })}
+      </nav>
       <footer className="footer">
         <div className="footer-top">
           <Logo />

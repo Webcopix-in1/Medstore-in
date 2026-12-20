@@ -6,6 +6,7 @@ import "@fontsource/hind/400.css";
 import "@fontsource/hind/500.css";
 import App from "./App";
 import "./styles.css";
+import "./redesign.css";
 
 const base = import.meta.env.BASE_URL || "/";
 const basename = base.replace(/\/$/, "") || "/";

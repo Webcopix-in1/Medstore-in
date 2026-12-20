@@ -1,0 +1,395 @@
+/* ============================================================
+   Base44-style redesign — grand gradient header, floating nav,
+   soft cards, gentle motion. Brand palette stays teal/emerald.
+   ============================================================ */
+
+:root {
+  --brand-1: #12a88f;
+  --brand-2: #0d7a63;
+  --brand-3: #0a5c4a;
+  --surface: #ffffff;
+  --line-soft: #e3ece6;
+  --ink-strong: #0f2f27;
+  --muted-soft: #5d7a70;
+  --card-radius: 24px;
+  --card-shadow: 0 1px 2px rgba(15, 47, 39, 0.05), 0 12px 30px rgba(15, 47, 39, 0.06);
+}
+
+/* ---------- Grand header ---------- */
+.app-header {
+  position: relative;
+  z-index: 30;
+  background: linear-gradient(135deg, var(--brand-1) 0%, var(--brand-2) 55%, var(--brand-3) 100%);
+  color: #fff;
+  border-radius: 0 0 40px 40px;
+  padding: 22px 20px 42px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(10, 92, 74, 0.18);
+}
+.app-header-blob {
+  position: absolute;
+  right: -44px;
+  top: -48px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  animation: blobFloat 10s ease-in-out infinite;
+}
+.app-header-blob::after {
+  content: "";
+  position: absolute;
+  left: -104px;
+  top: 122px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.app-header-inner {
+  position: relative;
+  max-width: 672px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.app-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #fff;
+  text-decoration: none;
+}
+.app-header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  animation: iconTilt 6s ease-in-out infinite;
+}
+.app-header-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.app-header-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.app-header-text small {
+  font-size: 12px;
+  line-height: 1.2;
+  opacity: 0.82;
+}
+.app-header-text b {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-header-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 10px 4px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.app-header-menu:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.app-header-menu:active {
+  transform: scale(0.97);
+}
+.app-header-menu .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--brand-2);
+  flex-shrink: 0;
+}
+.app-header-menu .avatar svg {
+  width: 20px;
+  height: 20px;
+}
+.app-header-menu .profile-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-header-menu > svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Content sheet ---------- */
+.main-container {
+  max-width: 672px;
+  margin: -20px auto 0;
+  padding: 30px 16px 132px;
+  position: relative;
+  z-index: 1;
+}
+.main-container:has(.login-layout) {
+  max-width: 1080px;
+  padding-top: 34px;
+}
+.demo-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eef6f0;
+  border: 1px solid #dcebe1;
+  color: #4f6f63;
+  font-size: 11px;
+  font-weight: 600;
+}
+.demo-inline .demo-dot {
+  background: #3f9d78;
+}
+
+/* ---------- Cards ---------- */
+.card,
+.panel {
+  border-radius: var(--card-radius);
+  border: 1px solid var(--line-soft);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.card .card {
+  box-shadow: none;
+}
+
+/* ---------- Floating bottom nav ---------- */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 46;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  width: calc(100% - 32px);
+  max-width: 380px;
+  padding: 8px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 18px 44px rgba(15, 47, 39, 0.18);
+  animation: navIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  border-radius: 999px;
+  color: var(--muted-soft);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.bottom-nav-item svg {
+  width: 22px;
+  height: 22px;
+}
+.bottom-nav-item:active {
+  transform: scale(0.95);
+}
+.bottom-nav-item.active {
+  background: var(--brand-2);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(13, 122, 99, 0.3);
+}
+
+/* ---------- Menu panel (portalled) ---------- */
+.menu-panel {
+  position: fixed;
+  box-sizing: border-box;
+  width: auto;
+  top: 92px;
+  right: 16px;
+  left: auto;
+  max-height: calc(100dvh - 116px);
+  border-radius: 24px;
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 24px 60px rgba(15, 47, 39, 0.22);
+  animation: menuIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  max-width: 672px;
+  margin: 0 auto;
+  padding-bottom: 120px;
+}
+
+/* ---------- Cookie card above nav ---------- */
+.cookie-card {
+  bottom: 104px;
+  border-radius: 20px;
+}
+
+/* ---------- Motion ---------- */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes navIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes blobFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-10px, 12px) scale(1.06);
+  }
+}
+@keyframes iconTilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  .app-header {
+    padding: 18px 16px 38px;
+    border-radius: 0 0 34px 34px;
+  }
+  .app-header-text b {
+    font-size: 19px;
+  }
+  .app-header-menu .profile-name {
+    display: none;
+  }
+  .app-header-menu {
+    padding: 4px;
+    min-height: 44px;
+    width: 44px;
+    justify-content: center;
+  }
+  .app-header-menu > svg {
+    display: none;
+  }
+  .main-container {
+    padding: 26px 14px 128px;
+  }
+  .menu-panel {
+    left: 12px;
+    right: 12px;
+    top: 86px;
+  }
+  .cookie-card {
+    bottom: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-header-blob,
+  .app-header-icon,
+  .card,
+  .panel,
+  .bottom-nav,
+  .menu-panel {
+    animation: none !important;
+  }
+  .bottom-nav-item,
+  .app-header-menu {
+    transition: none !important;
+  }
+}
+
+/* ---------- De-duplicate hero cards under the grand header ---------- */
+.welcome-strip {
+  background: #eef7f1;
+  color: var(--ink-strong);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+.welcome-strip .icon-tile {
+  background: #d9efe4;
+  color: var(--brand-2);
+}
+.welcome-strip b {
+  color: var(--ink-strong);
+}
+.welcome-strip small {
+  color: var(--muted-soft);
+}
+
+/* ---------- Rounder, softer surfaces ---------- */
+.action-tile,
+.stat,
+.metric-card,
+.bag-bar {
+  border-radius: var(--card-radius);
+}
+.action-tile {
+  box-shadow: var(--card-shadow);
+  animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.action-tile:nth-child(2) { animation-delay: 0.04s; }
+.action-tile:nth-child(3) { animation-delay: 0.08s; }
+.action-tile:nth-child(4) { animation-delay: 0.12s; }
+.action-tile:nth-child(5) { animation-delay: 0.16s; }
+.action-tile:nth-child(6) { animation-delay: 0.2s; }
+.action-tile:nth-child(7) { animation-delay: 0.24s; }
+.action-tile:nth-child(8) { animation-delay: 0.28s; }

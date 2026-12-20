@@ -12,6 +12,13 @@ const results = []
 const step = async (name, fn) => { try { await fn(); results.push(`PASS ${name}`) } catch (e) { results.push(`FAIL ${name}: ${e.message}`) } }
 const settle = () => page.waitForTimeout(400)
 
+await page.goto(base + '/customer')
+const accept = page.getByRole('button', { name: /Accept all/i })
+if (await accept.count()) {
+  await accept.click()
+  await page.waitForTimeout(300)
+}
+
 await step('customer shop portfolio (no login)', async () => {
   await page.goto(base + '/customer/s/sharma')
   await page.getByRole('heading', { name: 'Sharma Medical Store', level: 1 }).waitFor()
